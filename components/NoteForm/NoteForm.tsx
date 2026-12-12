@@ -17,7 +17,7 @@ const schema = Yup.object({
 export default function NoteForm({ onClose }: NoteFormProps) {
   const client = useQueryClient();
   const save = useMutation({
-    mutationFn: createNote,
+    mutationFn: (note: NoteDraft) => createNote(note),
     onSuccess: () => {
       client.invalidateQueries({ queryKey: ["notes"] });
       onClose();
