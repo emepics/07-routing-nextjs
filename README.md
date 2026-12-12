@@ -5,7 +5,7 @@ A Next.js notes browser with a parallel sidebar, tag filters and intercepted det
 ## Getting started
 
 1. Use Node.js 22.12 or later and run `npm ci`.
-2. Set `NEXT_PUBLIC_NOTEHUB_TOKEN` to a dedicated disposable [NoteHub course token](https://notehub-public.goit.study/api/docs) in an untracked `.env.local`. This course configuration exposes the value to the browser. Use only disposable training data. Do not deploy private credentials.
+2. Set `NOTEHUB_TOKEN` in an untracked `.env.local` or as a sensitive Production variable on Vercel. Server functions handle authorization. The course variable `NEXT_PUBLIC_NOTEHUB_TOKEN` is supported for local practice only. Use a dedicated [training collection](https://notehub-public.goit.study/api/docs) because visitors can read, create and delete notes.
 3. Run `npm run dev` and open the local URL printed by the framework.
 
 ## Checks
