@@ -11,7 +11,7 @@ interface NoteListProps {
 export default function NoteList({ notes, onPageEmpty }: NoteListProps) {
   const client = useQueryClient();
   const remove = useMutation({
-    mutationFn: deleteNote,
+    mutationFn: (id: string) => deleteNote(id),
     onSuccess: () => {
       if (notes.length === 1) onPageEmpty();
       return client.invalidateQueries({ queryKey: ["notes"] });
